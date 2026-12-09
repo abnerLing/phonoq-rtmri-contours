@@ -1,0 +1,74 @@
+{
+  "name": "final_v2_qc12_rainbow_topic1_test",
+  "filter": {
+    "exclude_task_family": [
+      "bvt",
+      "vcv"
+    ],
+    "require_phone_tier": true,
+    "exclude_low_coverage_speakers": [
+      "sub061",
+      "sub064",
+      "sub068",
+      "sub074"
+    ]
+  },
+  "usable_speakers": [
+    "sub009",
+    "sub013",
+    "sub022",
+    "sub023",
+    "sub028",
+    "sub030",
+    "sub034",
+    "sub043",
+    "sub047",
+    "sub070",
+    "sub071",
+    "sub072"
+  ],
+  "unseen_speaker": {
+    "train": [
+      "sub009",
+      "sub013",
+      "sub022",
+      "sub023",
+      "sub028",
+      "sub070",
+      "sub071",
+      "sub072"
+    ],
+    "dev": [
+      "sub030",
+      "sub034"
+    ],
+    "test": [
+      "sub043",
+      "sub047"
+    ]
+  },
+  "unseen_speech": {
+    "train": [
+      "grandfather1",
+      "grandfather2",
+      "northwind1",
+      "northwind2",
+      "picture1",
+      "picture2",
+      "picture3",
+      "picture4",
+      "picture5",
+      "topic3",
+      "topic4",
+      "topic5"
+    ],
+    "dev": [
+      "shibboleth",
+      "topic2"
+    ],
+    "test": [
+      "rainbow",
+      "topic1"
+    ]
+  }
+}

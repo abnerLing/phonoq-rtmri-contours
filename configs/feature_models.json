@@ -1,0 +1,37 @@
+{
+  "wavlm": {
+    "hf_id": "microsoft/wavlm-large",
+    "auto_class": "AutoModel",
+    "feature_mode": "last_hidden_state",
+    "trust_remote_code": false,
+    "sample_rate": 16000
+  },
+  "hubert": {
+    "hf_id": "facebook/hubert-large-ll60k",
+    "auto_class": "AutoModel",
+    "feature_mode": "last_hidden_state",
+    "trust_remote_code": false,
+    "sample_rate": 16000
+  },
+  "xlsr": {
+    "hf_id": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "auto_class": "AutoModel",
+    "feature_mode": "last_hidden_state",
+    "trust_remote_code": false,
+    "sample_rate": 16000
+  },
+  "phonoq_head": {
+    "hf_id": "abnerh/phonoq-2.0-multilingual",
+    "auto_class": "AutoModel",
+    "feature_mode": "logits",
+    "trust_remote_code": true,
+    "sample_rate": 16000
+  },
+  "phonoq_conformer": {
+    "hf_id": "abnerh/phonoq-2.0-multilingual",
+    "auto_class": "AutoModel",
+    "feature_mode": "last_hidden_state",
+    "trust_remote_code": true,
+    "sample_rate": 16000
+  }
+}

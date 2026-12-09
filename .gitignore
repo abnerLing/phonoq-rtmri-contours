@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+outputs/
+data/
+checkpoints/
+*.wav
+*.mp4
+*.mat
+*.TextGrid
+*.npy
+*.npz
+*.pt
+*.ckpt
+*.zip
+*.tar.gz
