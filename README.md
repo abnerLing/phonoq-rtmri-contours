@@ -14,10 +14,10 @@ training-only teacher supervision (Table II), and posterior analysis (Sec. IV.C)
 | Path | What it is |
 |---|---|
 | `src/annot16_contours.py` | contour track loading, 9-frame windows |
-| `scripts/final_v2/00–02` | manifest, feature extraction (PhonoQ / WavLM / HuBERT), target labels |
-| `scripts/final_v2/03f_…`, `scripts/camera_ready/` | Table I trainers (contour + audio fusion, audio-only, Contour+PhonoQ) |
-| `scripts/final_v2/03g_…`, `62_…` | Table II trainers (single-teacher, weighted two-teacher) |
-| `scripts/final_v2/16, 64, 66`, `camera_ready/summarize_audio_only.py` | summarizers |
+| `scripts/final_v2/make_manifest.py`, `extract_features.py`, `make_targets.py` | manifest, feature extraction (PhonoQ / WavLM / HuBERT), target labels |
+| `scripts/final_v2/train_fusion.py`, `scripts/camera_ready/` | Table I trainers (contour + audio fusion, audio-only, Contour+PhonoQ) |
+| `scripts/final_v2/train_teacher_single.py`, `train_teacher_weighted.py` | Table II trainers (single-teacher, weighted two-teacher) |
+| `scripts/final_v2/summarize_*.py`, `camera_ready/summarize_audio_only.py` | summarizers |
 | `scripts/analysis/quantify_phonoq_surface_patterns.py` | Sec. IV.C posterior statistics |
 | `scripts/slurm/` | launchers for the camera-ready runs |
 | `configs/` | speaker split (12 speakers) and feature-model config |
