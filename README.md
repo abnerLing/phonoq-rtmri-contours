@@ -28,17 +28,17 @@ No audio, alignments, MRI, contours, features, checkpoints, or run outputs are i
 ```
 src/annot16_contours.py        Track (.mat) loading and 9-frame window construction
 scripts/
-  final_v2/                    Numbered pipeline (run in order)
-    00-02  source manifest, feature extraction, target labels
-    03*    contour LSTM trainers (gated fusion, ablations, contrastive, distillation)
-    11/31/48  combined / WavLM+PhonoQ feature builders
-    29     audio-only baselines
-    50/62  two-teacher contrastive training (62 = weighted, used for Table II)
-    16/64/66/73/75  summarizers that produce the tables
-    76-78  teacher-control, context-teacher and nasal-temporal analyses
-  camera_ready/                Final trainers/summarizer for audio-only and Contour+PhonoQ rows
-  analysis/                    Posterior analysis (Sec. IV.C)
-  visualization/               Contour-window plotting
+  final_v2/
+    00_make_source_manifest.py   match audio / TextGrid / contour files, apply filters
+    01_extract_features.py       PhonoQ, WavLM-large, HuBERT-large features (+ phonoq_extract_utils.py)
+    02_make_target_labels.py     39-way phone + 5 phonological targets
+    03f_train_lstm_oldstyle_full.py   Table I: contour + audio gated-fusion models
+    03g_train_contour_audio_contrastive.py   Table II: single-teacher / lambda=0 contour students
+    62_train_weighted_two_teacher_contrastive.py   Table II: weighted two-teacher students
+    16 / 64 / 66_summarize_*.py  summarizers for Tables I and II
+  camera_ready/                Audio-only and Contour+PhonoQ trainers and summarizer (Table I rows)
+  analysis/                    Posterior analysis and Figure 3 (Sec. IV.C)
+  visualization/               Contour-window plot (Figure 2)
   slurm/                       SLURM launchers for the camera-ready runs
 configs/                       Speaker split (12 usable speakers) and feature-model config
 results/tables/                Unrounded paper results (CSV)
@@ -66,6 +66,7 @@ sbatch scripts/slurm/train_contour_phonoq.sh
 - Scripts were developed on a SLURM cluster; paths default to `outputs/...` relative to the repo root.
 - Seed-level run directories for the Table II single-teacher rows were lost; only the summary CSV
   (`single_teacher_contrastive_full5_raw`, reflected in `results/tables/teacher_supervision_*.csv`) survives.
+- Exploratory scripts (other architectures, sweeps, distillation, teacher-control analyses) are deliberately omitted; only code behind the published tables and figures is included.
 - Documents in `docs/` were written against the original project layout and may mention `camera_ready/` or `outputs/final_v2/` paths that exist only after you run the pipeline.
 - `scripts/final_v2/03f_train_lstm_oldstyle_full.py` had two syntax-damaged blocks in the working copy; they were reconstructed
   from the surrounding logic (the original run `config.json` files were the reference) and the file has not been re-run end to end.
