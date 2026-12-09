@@ -69,7 +69,7 @@ sbatch scripts/slurm/train_contour_phonoq.sh
 - Exploratory scripts (other architectures, sweeps, distillation, teacher-control analyses) are deliberately omitted; only code behind the published tables and figures is included.
 - Documents in `docs/` were written against the original project layout and may mention `camera_ready/` or `outputs/final_v2/` paths that exist only after you run the pipeline.
 - `scripts/final_v2/03f_train_lstm_oldstyle_full.py` had two syntax-damaged blocks in the working copy; they were reconstructed
-  from the surrounding logic (the original run `config.json` files were the reference) and the file has not been re-run end to end.
+  from the surrounding logic (the original run `config.json` files were the reference) and the file has been smoke-tested (2 epochs, unseen speech / manner / WavLM+PhonoQ: trains, evaluates and writes `metrics.json`). A full 50-epoch run has not yet been compared against the published numbers.
 
 ## Citation
 
